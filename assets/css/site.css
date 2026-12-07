@@ -48,6 +48,7 @@ a{color:var(--red)}
 @media (max-width:899px){.bar{margin:-6px 0 16px}.bar .wm{font-size:16px}}
 
 /* ---------- guide list ---------- */
+#guide{scroll-margin-top:240px}
 .guide{list-style:none;margin:0;padding:0;font-size:clamp(44px,5.8vw,92px)}
 .guide li{position:relative;display:flex;align-items:flex-end;gap:.14em;width:max-content}
 .guide a{display:inline-flex;align-items:center;font:700 1em/.81 var(--fd);letter-spacing:-.01em;text-transform:uppercase;color:var(--red);text-decoration:none;padding:.03em 0}
@@ -66,7 +67,7 @@ a{color:var(--red)}
   background:repeating-linear-gradient(to right,var(--ink) 0 6px,transparent 6px 10px);transition:width .18s steps(3,end)}
 .links a:hover::after,.links a:focus-visible::after{width:100%}
 .links.small a{font-size:18px;line-height:28px}
-@media (max-width:899px){.links{flex-direction:column;gap:8px}.links a,.links.small a{font-size:16px;line-height:28px;overflow-wrap:anywhere}}
+@media (max-width:899px){.links{flex-direction:column;gap:8px}.links a,.links.small a{display:inline-block;font-size:16px;line-height:28px;padding:8px 0;overflow-wrap:anywhere}.links a::after{bottom:4px}}
 
 /* ---------- motion controls & museum label ---------- */
 .controls{position:relative;display:flex;gap:14px;align-items:center;justify-content:flex-end}
@@ -79,7 +80,8 @@ a{color:var(--red)}
 .label p{margin:0}.label .t{font:700 12px/16px var(--fl);letter-spacing:.08em;text-transform:uppercase;color:var(--ink);margin-bottom:6px}
 .label .m{margin-top:8px}
 @media (max-width:899px){.plus{width:44px;height:44px;border:0;background:none}.plus span{width:28px;height:28px;border-radius:50%;border:1.5px solid var(--ink);display:grid;place-items:center;background:var(--paper)}
-  .plus[aria-expanded=true]{background:none}.plus[aria-expanded=true] span{background:var(--ink);color:var(--paper)}.label{width:min(300px,100%)}}
+  .plus[aria-expanded=true]{background:none}.plus[aria-expanded=true] span{background:var(--ink);color:var(--paper)}
+  .controls{flex-wrap:wrap}.label{position:static;order:3;flex-basis:100%;width:100%;margin-top:6px}}
 
 /* ---------- intro ---------- */
 .flock{position:absolute;top:-80px;left:-60px;width:600px;height:750px;pointer-events:none;z-index:0;
@@ -137,7 +139,7 @@ a{color:var(--red)}
 .piece img{display:block;width:100%;height:auto}
 .piece.small img{width:auto;max-width:100%}
 .piece .controls{position:absolute;right:-50px;bottom:0}
-@media (max-width:899px){.gallery{gap:56px}.piece .controls{position:static;margin-top:6px;align-self:flex-end}}
+@media (max-width:899px){.gallery{gap:56px}.piece .controls{position:static;margin-top:6px;align-self:stretch}}
 
 /* ---------- about ---------- */
 .about{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:40px;align-items:start}

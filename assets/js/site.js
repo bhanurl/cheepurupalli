@@ -65,12 +65,25 @@
     });
   }
 
-  /* ---------- museum labels ---------- */
+  /* ---------- museum labels: keep each card inside the stitched frame ---------- */
+  function place(lab) {
+    lab.style.transform = ''; lab.style.top = ''; lab.style.bottom = '';
+    var frame = lab.closest('.frame'), f = frame.getBoundingClientRect(), r = lab.getBoundingClientRect();
+    var inset = innerWidth > 899 ? 50 : 25, lo = Math.max(f.left + inset, 8), hi = Math.min(f.right - inset, innerWidth - 8), dx = 0;
+    if (r.left < lo) dx = lo - r.left; else if (r.right > hi) dx = hi - r.right;
+    if (dx) lab.style.transform = 'translateX(' + Math.round(dx) + 'px)';
+    if (r.top < 8) { lab.style.bottom = 'auto'; lab.style.top = '44px'; }
+  }
+  window.addEventListener('resize', function () {
+    [].forEach.call(document.querySelectorAll('.plus[aria-expanded=true]'), function (b) { place(document.getElementById(b.getAttribute('aria-controls'))); });
+  });
+
   [].forEach.call(document.querySelectorAll('.plus'), function (b) {
     var lab = document.getElementById(b.getAttribute('aria-controls'));
     b.addEventListener('click', function () {
       var open = b.getAttribute('aria-expanded') !== 'true';
       b.setAttribute('aria-expanded', open); lab.hidden = !open;
+      if (open) place(lab);
     });
   });
   document.addEventListener('keydown', function (e) {
